@@ -125,16 +125,27 @@ The sibling containing `Index.md` and `wiki/` is the primary knowledge source
   symmetries, agreement with the literature.
 - A step is done only when its criterion passes. A failed check is never rationalized
   away — investigate, and if stuck, record the discrepancy in OPEN-QUESTIONS and link it from STATE.
-- **Try the methods and report results** (user rule, 2026-11-10). When a question admits
-  several methods (models, algorithms, solvers, symbolic regression, other search
-  procedures), try a broad set and report each outcome. Needing a new package is not a
-  reason to skip a method or to defer it to the user: install it (in a separate project
-  environment if the pinned one must stay unchanged), record its versions in a checked-in
-  requirements file and run it. Prior exposure of the data changes only how a result is
-  labelled (exploratory, post hoc), never whether it is run. A method that cannot be run
-  is reported with its failure. A negative conclusion states the methods actually tried
-  and is not generalized beyond them. Scope approvals for new data, physics ranges,
-  papers and releases still apply.
+- **The question chooses the methods; ease and availability do not** (user rule,
+  2026-11-10; restated 2026-12-01). A question is answered with the methods (models,
+  algorithms, solvers, search procedures) that bear on it, each chosen for what it can
+  settle about the question. That a method is easy, quick or already set up is no ground
+  for running it first or in place of another. That a method needs a new package, an
+  engine or other work is no ground for leaving it out, deferring it to the user or
+  putting it after an easier one: install it (in a separate project environment if the
+  pinned one must stay unchanged), record its versions in a checked-in requirements file
+  and run it. A method the question does not call for is not added on the strength of
+  this rule; like every choice of a design it carries its own ground. Prior exposure of
+  the data changes only how a result is labelled (exploratory, post hoc), never whether a
+  method the question needs is run. A method that cannot be run is reported with its
+  failure. A negative conclusion states the methods actually tried and is not generalized
+  beyond them. Scope approvals for new data, physics ranges, papers and releases still
+  apply. Origin: an analysis asked whether a fitted target is an explicit function of its
+  inputs; symbolic regression, the method that searches the form itself, was left out
+  because it needed a new package, fits from fixed libraries were run in its place, and
+  the report concluded that no short explicit formula exists. The first wording of this
+  rule ("try a broad set and report each outcome") took the number of methods for the
+  defect, not the priority given to the easy one, and was then cited as the ground for
+  adding methods (user, 2026-12-01, on schur-central-charges).
 - **Every choice of a design carries its ground; a choice without one is named as such**
   (user rule, 2026-11-27). In a formulation, a design or a plan, every chosen value and
   restriction (a number of data points, a cut, a list of cases, a size of a model, a
