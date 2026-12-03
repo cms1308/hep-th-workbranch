@@ -282,6 +282,19 @@ authorized multi-step work solely because of it. Include it in the normal report
   where the data are introduced. Origin: the user did not know that
   schur-central-charges had made no new data, and its report gave no ground for the
   selection of its data.
+- **Briefings are understood without the files** (user rule, 2026-12-03). The user does
+  not read plans, notes, records or code. A briefing, an answer or a report is understood
+  from itself by a physicist who has read none of them. Physics is said in the terms of
+  the physics: an object is named by what it is (the gauge-invariant contractions of a
+  term of W, the flavor symmetry of W), never by a field name, a variable, a file label
+  or an internal term of the project or its code. Where a term of the code or the
+  records is needed, one plain sentence first says what it is and why it matters here.
+  A procedure is said by what it does, not by its name. An abstract point gets a
+  concrete example. A proposal first states the problem it solves. Origin:
+  index-refactoring, 2026-12-03: the proposal for terms of W with more than one gauge
+  contraction was written with "exponent vector", "generic element of the contraction
+  space", "deformation" and "null canonical hash", none of them explained, and the user
+  understood none of it ("I do not read your plans and notes").
 - **No automatic Codex side panels (user, 2026-11-16).** Do not open or focus a right-side
   panel, preview, editor, browser tab or other app window unless the user explicitly
   requests that UI action. Creating, editing, compiling or checking a file is not a

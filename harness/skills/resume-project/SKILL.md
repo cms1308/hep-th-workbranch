@@ -27,7 +27,9 @@ Input: optional project slug in $ARGUMENTS.
    in `harness/MEMORY.md`; if the requested task differs from STATE, select its
    dependencies instead. Read an existing outline for substantial paper work, a
    manuscript briefing or an explicit task dependency; use the draft itself if absent.
-3. Brief the user in Korean, concretely:
+3. Brief the user in Korean, concretely, in words understood without the project's
+   files ([PROTOCOL](../../PROTOCOL.md#conventions), "Briefings are understood without
+   the files"):
    - 이 프로젝트가 지금 답하려는 질문 (STATE의 Question, PROJECT의 success criteria)과,
      지금까지 쌓은 데이터·결과로 그 질문에 답할 수 있는지 — 최근 project review의 판단과
      그 뒤에 바뀐 것; review가 없거나 질문이 바뀐 뒤의 것이 아니면 그렇다고 말한다
