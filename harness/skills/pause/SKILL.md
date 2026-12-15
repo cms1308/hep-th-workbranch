@@ -35,8 +35,9 @@ flush only the files changed by this task as described in `harness/OPERATIONS.md
    STATE and its required-reading links as a cold session would. Keep it within the
    advisory 200-line / 16-KB budget without hiding blockers or moving active rules to history.
    Measure DECISIONS and OPEN-QUESTIONS against the same budget (`check` does not report
-   them). For a file over it, follow MEMORY's Size budgets: move to HISTORY only the
-   entries the records already show as resolved or replaced, and leave in full what is
+   them). For a file over it that has not been swept yet (MEMORY's Size budgets; the
+   harness HISTORY lists the files swept on 2026-12-15), sweep it once: move to HISTORY only
+   the entries the records already show as resolved or replaced, and leave in full what is
    still in force.
 4. **Save and report** using the explicit queue/flush commands in OPERATIONS. Report in
    Korean what was saved, any commit/push failure, the size of a DECISIONS or

@@ -102,23 +102,26 @@ the absence of a mark, shows what is in force.
 STATE, DECISIONS and OPEN-QUESTIONS each have an advisory budget of 200 lines and 16 KB
 (the latter two: user, 2026-12-15; the number is STATE's, not measured for them, see
 [HISTORY](HISTORY.md#budgets-of-decisions-and-open-questions)). `check` reports STATE's
-size only; measure the other two at every pause. A file meets its budget by moving out
-what is no longer current:
+size only; measure the other two at every pause. For these two the budget is a size
+reported to the user, not one the file can be brought to: most of what they hold is still
+in force (measured 2026-12-15, see HISTORY). Only what is no longer current moves out:
 
 - A replaced or withdrawn decision goes to HISTORY as in
   [Keeping decisions current](#keeping-decisions-current).
 - A resolved open question goes to HISTORY with its original text, the date and what
   resolved it. Its ID is not reused; OPEN-QUESTIONS keeps a line naming the moved IDs
   with a link (one line can name many).
-- Move an entry in the edit that records its resolution or replacement. At pause, for a
-  file over its budget, also move older entries that the records already show as resolved
-  or replaced. Never infer that an entry is obsolete.
+- Move an entry in the edit that records its resolution or replacement. Older entries that
+  the records showed as resolved or replaced were moved once, on 2026-12-15, from the files
+  HISTORY lists; any other file is swept once, at the first pause that finds it over its
+  budget. Otherwise a pause checks only the entries its session resolved or replaced.
+  Never infer that an entry is obsolete.
 - A project may keep the moved text in an archive file linked from HISTORY instead.
 
 What is still in force is never moved, shortened or replaced by a link to meet a budget:
 a standing decision, an unresolved question, and a failed approach or gotcha that still
 applies stay in full, however old or long. An entry of unclear status stays. A file
-still over its budget after this stays over it, and the pause report gives its size.
+still over its budget stays over it, and the pause report gives its size.
 
 ## Migration
 

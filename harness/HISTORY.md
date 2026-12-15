@@ -112,3 +112,28 @@ Sizes on that day, over the 22 projects that have the files: DECISIONS from 0.7 
 209 KB, median 37 KB, 7 within the budget; OPEN-QUESTIONS from 2.5 KB to 376 KB, median
 75 KB, 4 within the budget; STATE from 1.5 KB to 16.0 KB, median 14.9 KB, all 22 within.
 No project file was rewritten when the rule was introduced.
+
+The one sweep, later the same day (user: tidy the projects to the new rule, one project
+first, then judge the number again). Entries were moved whole and word for word, only
+where the project's records show them resolved or replaced and no clause of them is still
+in force; an entry of unclear status stayed. In the pilot, 3dN4ETA, DECISIONS stayed at
+60.4 KB (every entry in force) and OPEN-QUESTIONS went from 79.0 KB to 75.9 KB. The number
+is kept as a size reported to the user, not a target: no measurement gives another
+number, and these files cannot reach it without moving what is in force. The backlog was
+swept once; afterwards an entry moves in the edit that resolves or replaces it
+([MEMORY](MEMORY.md#size-budgets)).
+
+Swept, every DECISIONS and OPEN-QUESTIONS over the budget in: 02-nsvz, 3dN4ETA, ad-chains,
+index-refactoring, landscape-db-rebuild, landscapeML, landscapeML-index, landscapeML-prune,
+landscapeML-schur, n1-landscape-statistics, n4-rank0-bootstrap, n4-rank0-index,
+rank0-quivers, schur-central-charges, susu-quiver. Moved: 96 open questions (160.8 KB of
+these OPEN-QUESTIONS' 1,443.9 KB, 11 %) and 3 decisions (1.9 KB); each project's commit
+names them. Not swept: classS-schur-db (a session at work on it), n1-chiral-bootstrap (its
+session waiting on cluster jobs), su3-bmn-fortuity (the owner's repository; the user:
+leave it). Already within the budget: f-term-rg-flows, index-inconsistency,
+n1-landscape-ML, n2-converse-review.
+
+Sizes after the sweep, over the same 22 projects: DECISIONS from 0.7 KB to 209 KB, median
+37 KB, 6 within the budget (landscapeML-prune's, pulled from its remote that day, is 17.9
+KB); OPEN-QUESTIONS from 2.5 KB to 291 KB, median 75 KB, 4 within; STATE 21 within (classS-schur-db's,
+as pulled from its remote, is 36 KB).
