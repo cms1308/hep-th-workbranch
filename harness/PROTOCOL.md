@@ -28,6 +28,7 @@ and `DECISIONS.md` (when present), plus the linked records relevant to the task.
 
 ```
 harness/PROTOCOL.md  this shared protocol
+harness/HISTORY.md   the cases behind the user rules and replaced rule text; not read at session start
 PAPER-STYLE.md       what keeps a draft from reading like project notes — read before writing paper/
 templates/           project memory, note, verification and paper-outline templates — start new files from these
 projects/<slug>/
@@ -36,7 +37,7 @@ projects/<slug>/
   RESULTS.md         detailed result catalog; existing R/N IDs are retained
   PLAN.md            full checklist and verify criteria
   DECISIONS.md       standing decisions
-  HISTORY.md         past decisions and prior state records
+  HISTORY.md         past decisions, resolved questions and prior state records
   OPEN-QUESTIONS.md   detailed issues, failed approaches and operational gotchas
   notes/NN-<step>.md permanent record of each completed step
   calc/              re-runnable scripts (sympy etc.), one per calculation
@@ -96,25 +97,24 @@ The sibling containing `Index.md` and `wiki/` is the primary knowledge source
   explicitly says so, and record that caveat in OPEN-QUESTIONS and link it from STATE.
 - Never edit the vault from here. Results worth keeping → suggest `/wiki-ingest`.
 - Propagate wiki citations into notes, `PROJECT.md`, and the paper.
-- **Novelty claims require a literature search first** (user rule, 2026-08-18).
-- **Citation-attribution checks also go beyond the wiki** (user rule, 2026-08-26): when
+- **Novelty claims require a literature search first** (user rule, 2026-08-18;
+  [origin](HISTORY.md#novelty-claims)).
+- **Citation-attribution checks also go beyond the wiki** (user rule, 2026-08-26;
+  [origin](HISTORY.md#citation-attribution)): when
   verifying who a result or convention should be credited to, read the primary sources
   (arXiv/alphaXiv full text, INSPIRE), not just the wiki pages — wiki attribution can be
   coarse. The systematic form of this is `/cite-check` (user rule, 2026-08-27): every
   citation in a draft is verified in the cited paper's own text — exact location, and
   whether that paper is the original or merely restates/reproduces the result — with the
   verdicts kept in `paper/CITATIONS.md`. A correct value with a secondary source is a
-  defect (origin: AMS [1610.05311] cited for AD central charges that are
-  Shapere–Tachikawa's [0804.1957, 0809.3238]). Origin: the (A_1,D_6)/(A_1,A_5) Schur indices were first conjectured in
-  Buican--Nishinaka [1505.05884], visible only in the CS/BN primary texts. Before
+  defect. Before
   writing that a result is "new", "not in the literature", or "unremarked", search for it
   beyond the wiki: alphaXiv/arXiv full-text and INSPIRE for the specific formula, identity,
   or statement (searching the objects themselves — e.g. "fermionic expression Macdonald
   index" — not just the papers already cited). Absence from the wiki or from the one source
   paper is NOT evidence of novelty. Record in the note what was searched and what was (not)
   found; if a match surfaces, cite it and recalibrate the claim (e.g. "proves the
-  conjecture of X" instead of "new"). Origin: step 26 of ad-chains claimed a fermionic form
-  as unremarked; it was Conjecture 1 of Foda–Zhu [1912.01896], caught by the user.
+  conjecture of X" instead of "new").
 
 ## Calculation discipline
 
@@ -126,7 +126,8 @@ The sibling containing `Index.md` and `wiki/` is the primary knowledge source
 - A step is done only when its criterion passes. A failed check is never rationalized
   away — investigate, and if stuck, record the discrepancy in OPEN-QUESTIONS and link it from STATE.
 - **The question chooses the methods; ease and availability do not** (user rule,
-  2026-11-10; restated 2026-12-01). A question is answered with the methods (models,
+  2026-11-10; restated 2026-12-01; [origin](HISTORY.md#methods-chosen-by-the-question)).
+  A question is answered with the methods (models,
   algorithms, solvers, search procedures) that bear on it, each chosen for what it can
   settle about the question. That a method is easy, quick or already set up is no ground
   for running it first or in place of another. That a method needs a new package, an
@@ -139,15 +140,10 @@ The sibling containing `Index.md` and `wiki/` is the primary knowledge source
   method the question needs is run. A method that cannot be run is reported with its
   failure. A negative conclusion states the methods actually tried and is not generalized
   beyond them. Scope approvals for new data, physics ranges, papers and releases still
-  apply. Origin: an analysis asked whether a fitted target is an explicit function of its
-  inputs; symbolic regression, the method that searches the form itself, was left out
-  because it needed a new package, fits from fixed libraries were run in its place, and
-  the report concluded that no short explicit formula exists. The first wording of this
-  rule ("try a broad set and report each outcome") took the number of methods for the
-  defect, not the priority given to the easy one, and was then cited as the ground for
-  adding methods (user, 2026-12-01, on schur-central-charges).
+  apply.
 - **Every choice of a design carries its ground; a choice without one is named as such**
-  (user rule, 2026-11-27). In a formulation, a design or a plan, every chosen value and
+  (user rule, 2026-11-27; [origin](HISTORY.md#grounds-of-design-choices)). In a
+  formulation, a design or a plan, every chosen value and
   restriction (a number of data points, a cut, a list of cases, a size of a model, a
   threshold) is written with its ground and the kind of ground: the question itself, a
   measurement (with its run), or a cited source. "It is convenient", "it keeps what
@@ -156,10 +152,9 @@ The sibling containing `Index.md` and `wiki/` is the primary knowledge source
   choice without a ground, before anything is built on it. The lead does this without
   being asked, lists the choices without a ground first when a design is presented, and
   sends a design to the plan review of the other vendor's model before presenting it as
-  ready. Origin: schur-central-charges proposed 4,566 units per type, the size of the
-  largest type at hand, in a design whose stated principle was that every choice has a
-  measured ground; the user had to ask whether the number had one.
-- **The data the question needs are made** (user rule, 2026-11-27). What a project
+  ready.
+- **The data the question needs are made** (user rule, 2026-11-27;
+  [origin](HISTORY.md#data-the-question-needs)). What a project
   computes or generates is set by what its question needs, never by what already exists
   or is cheap. "What exists first, new data later and on a condition" is not an order of
   work in any project. A source, catalogue or engine that is missing is the first task
@@ -169,19 +164,15 @@ The sibling containing `Index.md` and `wiki/` is the primary knowledge source
   optional or test-only item. Data taken over from an earlier question are named as such
   to the user before they are used, with what they were made for. An approval that new
   data need is asked for at once, with the data named, and is not designed around. Cost
-  is measured and reported while the data are made; alone it reorders nothing. Origin:
-  schur-central-charges ran on the records of an earlier question under one cut, called
-  new algebras a later test and stopped at $D_6$ because one source prints its tables
-  that far; the user learned of it from the first page of the finished report.
-- **Physical meaning orders the work; cost is no ground** (user rule, 2026-11-28). The
+  is measured and reported while the data are made; alone it reorders nothing.
+- **Physical meaning orders the work; cost is no ground** (user rule, 2026-11-28;
+  [origin](HISTORY.md#physical-meaning-and-cost)). The
   next step of a project, and every proposal or recommendation of one, is chosen by what
   it settles about the physics of the question: the physically meaningful step first.
   That a step is inexpensive, quick or small is never a ground for choosing it, for
   putting it before another or for recommending it, and is not offered to the user as
   one. Cost is measured and reported as a fact beside the ground; alone it orders
-  nothing. Origin: n1-landscape-statistics recommended a check of merged classes as
-  inexpensive and as the one open item that could bear on the dataset's counts; the user
-  ruled that cost is no ground for any next step.
+  nothing.
 
 ## State discipline
 
@@ -193,16 +184,22 @@ The sibling containing `Index.md` and `wiki/` is the primary knowledge source
 - Follow [MEMORY.md](MEMORY.md): update PLAN, RESULTS and DECISIONS as appropriate, and
   replace STATE's current status, next action and its required-reading dependencies
   at every completed step. Keep current decisions separate from historical records.
+- DECISIONS and OPEN-QUESTIONS have STATE's size budget: resolved or replaced entries
+  move to HISTORY, and nothing still in force is moved, shortened or hidden for it
+  (user, 2026-12-15; [MEMORY](MEMORY.md#size-budgets)).
+- A withdrawn or replaced decision is marked superseded, with a link to its replacement,
+  in every paragraph of `notes/` that relied on it (user, 2026-12-15;
+  [MEMORY](MEMORY.md#keeping-decisions-current)).
 
 ## Session recommendation
 
 When reporting a completed step to the user, append one Korean line:
 `세션: 유지 권장 — <reason>.` or `세션: 새 세션 권장 — <reason>.`
 Use only context already available; do not reread files, inspect session logs or
-query usage merely to make this recommendation. Prefer continuing for closely
-connected next steps and ongoing corrections/debugging. Prefer a new session after
-verification and checkpointing when the next task changes topic or method, or much
-irrelevant trial-and-error/tool output has accumulated. For an independent review,
+query usage merely to make this recommendation. Once the step is verified and
+checkpointed, recommend a new session by default (user, 2026-12-15;
+[earlier wording](HISTORY.md#session-recommendation)). Recommend continuing only when a
+correction or debugging of the work just done follows at once. For an independent review,
 recommend a separate reviewer session; this alone does not establish independence.
 Do not invent remaining-context percentages, cache costs or fixed step-count limits.
 The recommendation is advisory: do not open a session, request confirmation or stop
@@ -273,16 +270,16 @@ authorized multi-step work solely because of it. Include it in the normal report
 
 - Interact with the user in Korean; write all artifacts (STATE, notes, paper) in English.
 - **Briefings: the key points, all of them, and nothing that was not asked** (user rule,
-  2026-11-27). A briefing, an answer or a report to the user is short and complete. It
+  2026-11-27; [origin](HISTORY.md#briefings-give-the-key-points)). A briefing, an answer
+  or a report to the user is short and complete. It
   says what is being done and on what ground: which data are used, whether they were made
   for this question or taken over, how and why they were selected, what the result is and
   what is not done. Nothing the user needs in order to follow is left out, and nothing
   the user did not ask is added. A choice the user has not been told of, with its ground,
   counts as not made. A report states the selection of its data and the ground for it
-  where the data are introduced. Origin: the user did not know that
-  schur-central-charges had made no new data, and its report gave no ground for the
-  selection of its data.
-- **Briefings are understood without the files** (user rule, 2026-12-03). The user does
+  where the data are introduced.
+- **Briefings are understood without the files** (user rule, 2026-12-03;
+  [origin](HISTORY.md#briefings-understood-without-the-files)). The user does
   not read plans, notes, records or code. A briefing, an answer or a report is understood
   from itself by a physicist who has read none of them. Physics is said in the terms of
   the physics: an object is named by what it is (the gauge-invariant contractions of a
@@ -290,11 +287,7 @@ authorized multi-step work solely because of it. Include it in the normal report
   or an internal term of the project or its code. Where a term of the code or the
   records is needed, one plain sentence first says what it is and why it matters here.
   A procedure is said by what it does, not by its name. An abstract point gets a
-  concrete example. A proposal first states the problem it solves. Origin:
-  index-refactoring, 2026-12-03: the proposal for terms of W with more than one gauge
-  contraction was written with "exponent vector", "generic element of the contraction
-  space", "deformation" and "null canonical hash", none of them explained, and the user
-  understood none of it ("I do not read your plans and notes").
+  concrete example. A proposal first states the problem it solves.
 - **No automatic Codex side panels (user, 2026-11-16).** Do not open or focus a right-side
   panel, preview, editor, browser tab or other app window unless the user explicitly
   requests that UI action. Creating, editing, compiling or checking a file is not a

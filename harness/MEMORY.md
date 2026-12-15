@@ -9,9 +9,9 @@ entry point, not the complete result archive. A project uses these files:
 | STATE.md | One Question (the current question in one or two sentences, linked to PROJECT's success criteria), one Status, one Current step, next action, critical constraints, links. Replace superseded status. Advisory budget: 200 lines and 16 KB. |
 | RESULTS.md | Detailed result catalog with existing R/N IDs unchanged. Each new result records scope, evidence kind, assumptions, dependencies, note and run links. Mark superseded results with the replacement ID. |
 | PLAN.md | Complete checklist, including completed steps and, for every open step, a `serves:` line (which success criterion it advances and which outcome would change the plan) and a predeclared `verify:` criterion. |
-| DECISIONS.md | Current standing decisions about scope, notation, writing and ownership. Read in full before project edits. Replace an obsolete decision here after recording it in HISTORY.md with its replacement and reason. |
-| HISTORY.md | Past decisions and dated changes. Historical evidence, not instructions overriding the current files. Do not read all history at startup. |
-| OPEN-QUESTIONS.md | Detailed unresolved issues, failed approaches and operational gotchas. STATE links the blockers for the current task. |
+| DECISIONS.md | Current standing decisions about scope, notation, writing and ownership. Read in full before project edits. Replace an obsolete decision here after recording it in HISTORY.md with its replacement and reason. Advisory budget: 200 lines and 16 KB (Size budgets). |
+| HISTORY.md | Past decisions, resolved open questions and dated changes. Historical evidence, not instructions overriding the current files. Do not read all history at startup. |
+| OPEN-QUESTIONS.md | Detailed unresolved issues, failed approaches and operational gotchas. STATE links the blockers for the current task. Advisory budget: 200 lines and 16 KB (Size budgets). |
 | notes/ | Permanent derivations and records of completed work. |
 
 ## Reading and writing
@@ -27,7 +27,8 @@ entry point, not the complete result archive. A project uses these files:
   existing section outline when helpful. Follow PAPER-REVIEW.md for proportional scope.
   Record a new standing decision in DECISIONS in the same edit, history in HISTORY.
 - Pause: flush WIP into notes; update the current files and run `node harness/cli.mjs check
-  <slug>`. Do not move unresolved constraints to history merely to meet a size target.
+  <slug>`. Measure DECISIONS and OPEN-QUESTIONS against their budgets (Size budgets).
+  Do not move unresolved constraints to history merely to meet a size target.
 - A failed calculation stays open. A completed or declined step records its date and
   evidence or rationale. Do not turn an unverified imported result into a verified one
   during a state migration.
@@ -75,12 +76,49 @@ when resuming calculations.
 ## Keeping decisions current
 
 DECISIONS contains current rules with their date, scope and source, not a session log.
-When a decision is explicitly replaced, preserve its original text in HISTORY with
-the replacement, reason and source link before removing it from DECISIONS. Keep the
-current decision and its provenance in DECISIONS. Historical explanations belong in
+When a decision is explicitly replaced or withdrawn, preserve its original text in
+HISTORY with the replacement (if there is one), reason and source link before removing
+it from DECISIONS. Keep the current decision and its provenance in DECISIONS.
+Historical explanations belong in
 HISTORY; derivations and results remain in notes and RESULTS. Do not archive a rule
 merely because it is old, lengthy or concerns a different phase. Keep ambiguous or
 unresolved constraints visible until resolved, and preserve existing link targets.
+
+In the same edit, mark every paragraph of `notes/` that relied on the replaced or
+withdrawn decision (user, 2026-12-15). The note's text stays as written; one line is
+added at the head of the paragraph:
+
+```
+**Superseded <YYYY-MM-DD>:** relied on the decision of <date> (<what it fixed>), replaced by [<the new decision, with its date>](../DECISIONS.md).
+```
+
+For a withdrawal without replacement the line says "withdrawn" and links to the HISTORY
+entry. Find the paragraphs by searching `notes/` for the decision's date, its wording and
+the choices it fixed. Decisions replaced before 2026-12-15 left no marks: DECISIONS, not
+the absence of a mark, shows what is in force.
+
+## Size budgets
+
+STATE, DECISIONS and OPEN-QUESTIONS each have an advisory budget of 200 lines and 16 KB
+(the latter two: user, 2026-12-15; the number is STATE's, not measured for them, see
+[HISTORY](HISTORY.md#budgets-of-decisions-and-open-questions)). `check` reports STATE's
+size only; measure the other two at every pause. A file meets its budget by moving out
+what is no longer current:
+
+- A replaced or withdrawn decision goes to HISTORY as in
+  [Keeping decisions current](#keeping-decisions-current).
+- A resolved open question goes to HISTORY with its original text, the date and what
+  resolved it. Its ID is not reused; OPEN-QUESTIONS keeps a line naming the moved IDs
+  with a link (one line can name many).
+- Move an entry in the edit that records its resolution or replacement. At pause, for a
+  file over its budget, also move older entries that the records already show as resolved
+  or replaced. Never infer that an entry is obsolete.
+- A project may keep the moved text in an archive file linked from HISTORY instead.
+
+What is still in force is never moved, shortened or replaced by a link to meet a budget:
+a standing decision, an unresolved question, and a failed approach or gotcha that still
+applies stay in full, however old or long. An entry of unclear status stays. A file
+still over its budget after this stays over it, and the pause report gives its size.
 
 ## Migration
 
